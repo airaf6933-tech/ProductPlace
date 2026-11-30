@@ -1,6 +1,6 @@
 const Product = require("../models/Product");
 
-// CREATE
+
 exports.createProduct = async (req, res) => {
   try {
     const product = await Product.create(req.body);
@@ -10,7 +10,6 @@ exports.createProduct = async (req, res) => {
   }
 };
 
-// READ all (supports search, category, price range, sorting and limit)
 exports.getProducts = async (req, res) => {
   try {
     const { search, category, minPrice, maxPrice, sort = "newest", limit } = req.query;
@@ -50,7 +49,6 @@ exports.getProducts = async (req, res) => {
   }
 };
 
-// READ one
 exports.getProductById = async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -61,7 +59,6 @@ exports.getProductById = async (req, res) => {
   }
 };
 
-// UPDATE
 exports.updateProduct = async (req, res) => {
   try {
     const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
@@ -75,7 +72,6 @@ exports.updateProduct = async (req, res) => {
   }
 };
 
-// DELETE
 exports.deleteProduct = async (req, res) => {
   try {
     const product = await Product.findByIdAndDelete(req.params.id);
